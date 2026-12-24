@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 
 from confluent_kafka import Consumer, KafkaException, TopicPartition
 
-from config import BOOTSTRAP, ORDERS_TOPIC, SALES_DB, ZONES
-from order_loader import validate
+from shopstream.config import BOOTSTRAP, ORDERS_TOPIC, SALES_DB, ZONES
+from shopstream.validation import validate
 
 GROUP_ID = "sales-aggregator"
 

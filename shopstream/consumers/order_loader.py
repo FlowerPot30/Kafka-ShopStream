@@ -1,18 +1,10 @@
 from confluent_kafka import Consumer, KafkaException, Producer, TopicPartition
-from config import BOOTSTRAP, ORDERS_TOPIC, ZONES, ORDERS_DB, DLQ_TOPIC
-import json
+from shopstream.config import BOOTSTRAP, ORDERS_TOPIC, ORDERS_DB, DLQ_TOPIC
+from shopstream.validation import validate
 import sqlite3
 from datetime import datetime, timezone
 
 GROUP_ID = "order-loader"
-
-EVENT_TYPES = {
-    "ORDER_CREATED", 
-    "ORDER_PAID",
-    "ORDER_SHIPPED",
-    "ORDER_DELIVERED",
-    "ORDER_CANCELLED"
-}
 
 STATUS_RANK = {
     "CREATED": 1,
@@ -120,39 +112,6 @@ def save_event(conn, event):
                         (new_status, event["order_id"]))
 
         return True 
-
-def validate(raw_bytes):
-    if raw_bytes is None:
-        return None, "empty message"
-
-    try:
-        event = json.loads(raw_bytes)
-    except (ValueError, UnicodeDecodeError):
-        return None, "not valid JSON"
-
-    if not isinstance(event, dict):
-        return None, "not a JSON Object"
-
-    for field in ("event_id", "event_type", "order_id", "zone"):
-        if not event.get(field):
-            return None, f"missing {field}"
-
-    if event["event_type"] not in EVENT_TYPES:
-        return None, f"unknown event_type: {event['event_type']}"
-
-    if event["zone"] not in ZONES:
-        return None, f"unknown zone: {event['zone']}"
-
-    if event["event_type"] == "ORDER_CREATED":
-        if not event.get("customer_id"):
-            return None, "missing customer_id"
-        amount = event.get("amount")
-        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
-            return None, f"amount is not a number: {amount!r}"
-        if amount <= 0:
-            return None, f"amount must be greater than 0: {amount}"
-
-    return event, None
 
 def on_assign(consumer, partitions):
     print(f"Assigned: {[p.partition for p in partitions]}")
