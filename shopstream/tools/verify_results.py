@@ -7,10 +7,9 @@ from collections import Counter
 
 from confluent_kafka import Consumer, KafkaError, TopicPartition
 
-from config import BOOTSTRAP, DLQ_TOPIC, ORDERS_DB, SALES_DB, ZONES
+from shopstream.config import BOOTSTRAP, DATA_DIR, DLQ_TOPIC, ORDERS_DB, SALES_DB, ZONES
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-expected = json.load(open(os.path.join(HERE, "data", "expected_results.json")))
+expected = json.load(open(DATA_DIR / "expected_results.json"))
 
 results = []
 

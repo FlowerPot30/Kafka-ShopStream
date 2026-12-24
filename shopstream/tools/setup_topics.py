@@ -6,7 +6,7 @@ import time
 from confluent_kafka import KafkaException
 from confluent_kafka.admin import AdminClient, NewTopic
 
-from config import BOOTSTRAP, DLQ_TOPIC, ORDERS_DB, ORDERS_TOPIC, SALES_DB
+from shopstream.config import BOOTSTRAP, DLQ_TOPIC, ORDERS_DB, ORDERS_TOPIC, SALES_DB
 
 TOPICS = [
     NewTopic(ORDERS_TOPIC, num_partitions=4, replication_factor=3,

@@ -2,14 +2,11 @@ from confluent_kafka import Producer
 from datetime import datetime, timezone
 import json
 from collections import Counter
-from config import BOOTSTRAP, ORDERS_TOPIC, ZONES
+from shopstream.config import BOOTSTRAP, ORDERS_TOPIC, ZONES
 
 import argparse
 import sys
 import time
-import os
-
-HERE = os.path.dirname(os.path.abspath(__file__))
 
 producer_config = {
     # default
@@ -74,7 +71,7 @@ def main(path, client_id):
     producer = Producer({**producer_config, "client.id": client_id})
     sent = 0
 
-    with open(os.path.join(HERE, path), "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         for line in f:
             if args.limit and sent >= args.limit:
                 break

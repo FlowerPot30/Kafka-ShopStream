@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 
 from confluent_kafka import Consumer, KafkaError, KafkaException, TopicPartition
 
-from config import BOOTSTRAP, ORDERS_TOPIC, SALES_DB, ZONES
-from order_loader import validate
-from sales_aggregator import minute_of
+from shopstream.config import BOOTSTRAP, ORDERS_TOPIC, SALES_DB, ZONES
+from shopstream.consumers.sales_aggregator import minute_of
+from shopstream.validation import validate
 
 TIME_FORMAT = "%Y-%m-%d %H:%M"
 
