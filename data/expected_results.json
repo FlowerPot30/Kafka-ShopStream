@@ -1,0 +1,32 @@
+{
+  "orders_in_database": 120,
+  "revenue_total": 424580,
+  "by_zone": {
+    "NORTH": {
+      "orders": 28,
+      "revenue": 110172
+    },
+    "SOUTH": {
+      "orders": 40,
+      "revenue": 109210
+    },
+    "EAST": {
+      "orders": 21,
+      "revenue": 56429
+    },
+    "WEST": {
+      "orders": 31,
+      "revenue": 148769
+    }
+  },
+  "status_counts": {
+    "CANCELLED": 8,
+    "CREATED": 19,
+    "DELIVERED": 50,
+    "PAID": 13,
+    "SHIPPED": 30
+  },
+  "messages_in_dlq": 10,
+  "lines_in_orders_file": 232,
+  "lines_in_fulfilment_file": 139
+}
